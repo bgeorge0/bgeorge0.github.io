@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Ioan's Big Christmas Quiz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#213d36;background:radial-gradient(ellipse at top,#296655 0,#123d36 48%,#0a2728 100%);font-family:system-ui,-apple-system,sans-serif;line-height:1.5;font-size:1.08rem}
+main{max-width:720px;margin:auto;padding:24px 20px 45px}header{color:#fffdf5;padding:12px 0 24px}header a,footer a{color:#ffdd91}header h1{font-family:Georgia,serif;font-size:clamp(2.4rem,8vw,4.3rem);line-height:1.02;letter-spacing:-.04em;margin:24px 0 12px;text-wrap:balance}header p{margin:0;color:#f2e9d0;font-size:1.12rem}
+.panel{background:#fffdf4;border-radius:26px;border:2px solid #e3c48b;padding:26px;box-shadow:0 14px 45px #061e2366}h2{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.25;margin:14px 0 20px}h2:focus{outline:none}p{margin:12px 0}
+.scene{background:#e5f1e6;border-radius:16px;padding:22px;text-align:center;font-size:clamp(3rem,12vw,5rem);line-height:1.35;letter-spacing:4px}
+.rounds{list-style:none;margin:18px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}.rounds li{background:#f5f0e1;border-radius:10px;padding:10px 12px;font-size:1rem}
+button{font:inherit;font-weight:750;border:2px solid #c0cfc4;color:#233e37;background:white;border-radius:12px;padding:14px 17px;cursor:pointer;min-height:56px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b97a00;outline-offset:3px}.primary{background:#ab223d;border-color:#ab223d;color:white;width:100%;margin-top:12px}.primary:hover{background:#8e1830}.answer{text-align:left;width:100%}.answer:hover:not(:disabled){border-color:#277858;background:#edf7ec}.answer.correct{border-color:#247a4d;background:#d8f4dd;color:#164c2f}.answer.wrong{border-color:#bc364a;background:#ffe2e1;color:#7d2031}.answer:disabled{opacity:1;cursor:default}#answers{display:grid;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.95rem;color:#34554b}.top strong{background:#e8f1e5;padding:6px 10px;border-radius:8px}progress{width:100%;height:13px;accent-color:#367a51;margin:14px 0 6px}#round{font-weight:700;color:#9c263f;font-size:.95rem;margin-top:12px}
+.feedback{background:#f2ecdb;border-left:5px solid #c19a43;padding:12px 14px;margin:15px 0 2px;border-radius:8px}.feedback p{margin:5px 0 0}
+#total{font-size:clamp(3rem,12vw,5rem);line-height:1.15;font-weight:850;color:#1c6948;font-variant-numeric:tabular-nums}
+#finish{text-align:center}#reviewBox{text-align:left;margin-top:22px}summary{font-weight:700;cursor:pointer;padding:7px 0}#review{padding-left:24px}#review li{margin:12px 0}#review p{margin:3px 0;font-size:.95rem}footer{font-size:.85rem;color:#dce9df;text-align:center;margin-top:22px}[hidden]{display:none!important}
+@media(max-width:480px){main{padding:16px 12px 32px}.panel{padding:18px;border-radius:19px}.scene{padding:15px}.rounds{grid-template-columns:1fr}}
+</style></head><body><main><header><a href="index.html#fun">← All games and quizzes</a><h1>Ioan's Big Christmas Quiz</h1><p>Ready for a festive challenge?</p></header>
+<section class="panel" id="intro"><div class="scene" aria-hidden="true">🎁 🎄 ⛄</div><h2>Can you become a Christmas champion?</h2><p>Play <strong id="questionCount">20</strong> questions across five rounds. No timer — take your time!</p><ul class="rounds"><li>🎄 Christmas traditions</li><li>🍿 Christmas on screen</li><li>🍪 Festive food</li><li>🌍 Christmas around the world</li><li>🧩 Winter brain teasers</li></ul><button type="button" class="primary" id="start">Let's play!</button></section>
+<section class="panel" id="play" hidden><div class="top"><span id="counter"></span><strong id="score"></strong></div><progress id="progress" value="0" max="20" aria-label="Quiz progress"></progress><div id="round"></div><h2 id="question" tabindex="-1"></h2><div id="answers"></div><div class="feedback" id="feedback" hidden role="status" aria-live="polite"><strong id="verdict"></strong><p id="explanation"></p></div><button type="button" class="primary" id="next" hidden>Next question →</button></section>
+<section class="panel" id="finish" hidden><div class="scene" aria-hidden="true">🌟 🎄 🏆</div><h2 id="result" tabindex="-1"></h2><div id="total"></div><p id="resultNote"></p><button type="button" class="primary" id="again">Play again</button><details id="reviewBox"><summary>See all your answers</summary><ol id="review"></ol></details></section>
+<noscript><p>Enable JavaScript to play the quiz.</p></noscript><footer>Made for Ioan · <a href="index.html#fun">More games and quizzes</a></footer></main><script>
+const ROUNDS=[{"title":"Christmas traditions","icon":"🎄","questions":[["What date is Christmas Day?","25 December",["24 December","26 December","1 January"],"Christmas Eve is 24 December and Boxing Day is 26 December."],["What do you open one door of each day in the run-up to Christmas?","An Advent calendar",["A treasure chest","A wardrobe","A toy box"],"An Advent calendar helps you count down to Christmas."],["What do two people pull at a British Christmas dinner?","A Christmas cracker",["A Christmas pudding","A bauble","A stocking"],"Crackers usually contain a paper hat, a joke and a small surprise."],["In the Nativity story, where was baby Jesus born?","Bethlehem",["London","Paris","Rome"],"In the Christmas story, Mary and Joseph travel to Bethlehem."]]},{"title":"Christmas on screen","icon":"🍿","questions":[["In Home Alone, what is the first name of the boy accidentally left at home?","Kevin",["Harry","Charlie","George"],"Kevin McCallister has to look after himself when his family goes on holiday."],["What kind of transport takes the children to the North Pole in The Polar Express?","A train",["A bus","A helicopter","A boat"],"The Polar Express is a magical train."],["In Frozen, what is Olaf made of?","Snow",["Wood","Chocolate","Gingerbread"],"Olaf is a friendly snowman who loves warm hugs."],["In The Snowman, what does the snowman do with the boy during the night?","Flies through the sky",["Goes scuba diving","Plays in a football match","Drives a racing car"],"They go on a magical flight together."]]},{"title":"Festive food","icon":"🍪","questions":[["Which treat is usually filled with a sweet mixture of dried fruit?","A mince pie",["A sausage roll","A cheese sandwich","A plain crisp"],"Traditional sweet mince pies are filled with mincemeat made with dried fruit and spices."],["What is the main shape of a traditional candy cane?","A hook",["A square","A triangle","A ring"],"Candy canes have a curved top, like a walking stick."],["Which vegetable looks like a tiny cabbage and often appears on a Christmas dinner plate?","A Brussels sprout",["A carrot","A potato","A pea"],"Brussels sprouts grow along a thick stalk."],["Which spice gives gingerbread its name?","Ginger",["Pepper","Basil","Coriander"],"Ginger gives gingerbread its warm, spicy flavour."]]},{"title":"Christmas around the world","icon":"🌍","questions":[["Which season is it in Australia at Christmas?","Summer",["Winter","Spring","Autumn"],"Australia is in the Southern Hemisphere, so December is in its summer."],["What does 'Feliz Navidad' mean in Spanish?","Merry Christmas",["Happy birthday","Good morning","Good luck"],"It's a festive Christmas greeting in Spanish."],["Which animal would you see living wild in Antarctica, not at the North Pole?","Penguin",["Polar bear","Arctic fox","Reindeer"],"Penguins live in the Southern Hemisphere; several kinds live in Antarctica."],["How do you say 'Merry Christmas' in Welsh?","Nadolig Llawen",["Bore da","Nos da","Diolch"],"Nadolig Llawen means Merry Christmas."]]},{"title":"Winter brain teasers","icon":"🧩","questions":[["I have a carrot nose, coal eyes and a body of snow. What am I?","A snowman",["An elf","A reindeer","A gingerbread biscuit"],"A snowman can't enjoy a warm sunny day for very long!"],["Which of these melts into water when it gets warm?","An icicle",["A bauble","A wooden toy","A ribbon"],"Icicles are made from frozen water."],["I hang on a tree but I am not a leaf. I am round, shiny and full of colour. What am I?","A bauble",["A snowflake","A mitten","A present label"],"Baubles are decorations for Christmas trees."],["If you see a red robin in the garden, what part of its body is usually orange-red?","Its breast",["Its feet","Its tail","Its beak"],"Robins are popular on Christmas cards because of their bright orange-red breasts."]]}];
+(function quiz(document){
+const $=id=>document.getElementById(id);
+const shuffle=items=>{const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const all=ROUNDS.flatMap(r=>r.questions.map(q=>({round:r.title,icon:r.icon,q})));
+let order=[],index=0,score=0,locked=false,history=[];
+const show=id=>["intro","play","finish"].forEach(s=>$(s).hidden=s!==id);
+function start(){order=ROUNDS.flatMap(r=>shuffle(r.questions).map(q=>({round:r.title,icon:r.icon,q})));index=0;score=0;history=[];show("play");render();}
+function render(){
+locked=false;
+const item=order[index]; $("round").textContent=item.icon+" "+item.round;
+$("counter").textContent=`Question ${index+1} of ${order.length}`;
+$("score").textContent=`Score: ${score}`;
+$("progress").max=order.length; $("progress").value=index;
+$("question").textContent=item.q[0];
+$("answers").replaceChildren();
+$("feedback").hidden=true;$("feedback").className="feedback";
+$("next").hidden=true; $("next").textContent=index===order.length-1?"See my score →":"Next question →";
+for(const answer of shuffle([item.q[1],...item.q[2]])){
+ const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=answer;
+ b.addEventListener("click",()=>pick(answer,b));$("answers").append(b);
+}
+$("question").focus();
+}
+function pick(answer,button){
+if(locked)return;
+locked=true;
+const item=order[index],correct=item.q[1],ok=answer===correct;
+if(ok)score++;
+history.push({item,answer,ok});
+for(const b of $("answers").children){
+ b.disabled=true;
+ if(b.textContent===correct)b.classList.add("correct");
+ else if(b===button)b.classList.add("wrong");
+}
+$("score").textContent=`Score: ${score}`;$("progress").value=index+1;
+$("verdict").textContent=ok?"⭐ That's right, Ioan!":"Good try! The answer is "+correct+".";
+$("explanation").textContent=item.q[3];$("feedback").hidden=false;
+$("next").hidden=false;
+}
+function finish(){
+show("finish");
+$("total").textContent=score+" / "+order.length;
+$("result").textContent=score===order.length?"Christmas champion!":score>=16?"You're a Christmas superstar!":score>=10?"Brilliant work, Ioan!":"Well done for giving it a go!";
+$("resultNote").textContent="Can you beat your score next time?";
+$("review").replaceChildren();
+history.forEach(({item,answer,ok})=>{
+const li=document.createElement("li");const h=document.createElement("strong"); h.textContent=(ok?"✓ ":"✗ ")+item.q[0];
+const p=document.createElement("p");p.textContent=ok?"Your answer: "+answer:"You chose "+answer+". Correct answer: "+item.q[1]+".";
+li.append(h,p);$("review").append(li);
+});
+$("reviewBox").open=false;
+$("result").focus();
+}
+$("start").addEventListener("click",start);
+$("again").addEventListener("click",start);
+$("next").addEventListener("click",()=>{if(!locked)return;index++;if(index===order.length)finish();else render();});
+$("questionCount").textContent=all.length;
+})(document);
+</script></body></html>
